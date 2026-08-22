@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmed</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .box {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .seats {
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1 class="success">
+        ✅ Booking Confirmed!
+    </h1>
+
+    <h2>
+        {{ movie.title }}
+    </h2>
+
+    <p>
+        <strong>Screen:</strong>
+        {{ showtime.screen_name }}
+    </p>
+
+    <p>
+        <strong>Time:</strong>
+        {{ showtime.time_slot }}
+    </p>
+
+    <div class="seats">
+
+        <strong>Seats:</strong>
+
+        {% for seat in seats %}
+
+            {{ seat }}
+
+            {% if not loop.last %}
+                ,
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    <p>
+        Booked by: {{ username }}
+    </p>
+
+    <br>
+
+    <a href="{{ url_for('home') }}">
+        Back to Movies
+    </a>
+
+</div>
+
+</body>
+
+</html>
